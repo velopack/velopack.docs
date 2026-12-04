@@ -37,7 +37,7 @@ Creates a new UpdateManager instance which checks for updates using the Velopack
 | Name | Type | Description |
 | --- | --- | --- |
 | `options` | [`UpdateOptions`](./UpdateOptions.md) | Override / configure default update behaviors. |
-| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths.<br/> For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
+| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths.<br/>For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
 
 
 ### UpdateManager(urlOrPath, options, locator) {#updatemanager-string-updateoptions-ivelopacklocator}
@@ -54,7 +54,7 @@ Creates a new UpdateManager instance using the specified URL or file path to the
 | --- | --- | --- |
 | `urlOrPath` | `string` | A basic URL or file path to use when checking for updates. |
 | `options` | [`UpdateOptions`](./UpdateOptions.md) | Override / configure default update behaviors. |
-| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths.<br/> For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
+| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths.<br/>For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
 
 
 ### UpdateManager(source, options, locator) {#updatemanager-iupdatesource-updateoptions-ivelopacklocator}
@@ -69,9 +69,9 @@ Creates a new UpdateManager instance using the specified URL or file path to the
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `source` | [`IUpdateSource`](../Velopack.Sources/IUpdateSource.md) | The source describing where to search for updates. This can be a custom source, if you are integrating with some private resource,<br/> or it could be one of the predefined sources. (eg. `VelopackFlowSource`, `SimpleWebSource` or `GithubSource`, etc). |
+| `source` | [`IUpdateSource`](../Velopack.Sources/IUpdateSource.md) | The source describing where to search for updates. This can be a custom source, if you are integrating with some private resource,<br/>or it could be one of the predefined sources. (eg. `VelopackFlowSource`, `SimpleWebSource` or `GithubSource`, etc). |
 | `options` | [`UpdateOptions`](./UpdateOptions.md) | Override / configure default update behaviors. |
-| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths. <br/> For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
+| `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | This should usually be left null. Providing an `IVelopackLocator` allows you to mock up certain application paths. <br/>For example, if you wanted to test that updates are working in a unit test, you could provide an instance of `TestVelopackLocator`. |
 
 
 ## Properties

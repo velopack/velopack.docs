@@ -121,13 +121,13 @@ can subsequently be downloaded with `DownloadReleaseEntry`.
 | --- | --- | --- |
 | `logger` | [`IVelopackLogger`](../Velopack.Logging/IVelopackLogger.md) | The logger to use for any diagnostic messages. |
 | `appId` | `string` |  |
-| `channel` | `string` | Release channel to filter packages by. Can be null, which is the <br/> default channel for this operating system. |
-| `stagingId` | `Guid?` | A persistent user-id, used for calculating whether a specific<br/> release should be available to this user or not. (eg, for the purposes of rolling out<br/> an update to only a small portion of users at a time). |
-| `latestLocalRelease` | [`VelopackAsset`](../Velopack/VelopackAsset.md) | The latest / current local release. If specified,<br/> metadata from this package may be provided to the remote server (such as package id,<br/> or cpu architecture) to ensure that the correct package is downloaded for this user. |
+| `channel` | `string` | Release channel to filter packages by. Can be null, which is the <br/>default channel for this operating system. |
+| `stagingId` | `Guid?` | A persistent user-id, used for calculating whether a specific<br/>release should be available to this user or not. (eg, for the purposes of rolling out<br/>an update to only a small portion of users at a time). |
+| `latestLocalRelease` | [`VelopackAsset`](../Velopack/VelopackAsset.md) | The latest / current local release. If specified,<br/>metadata from this package may be provided to the remote server (such as package id,<br/>or cpu architecture) to ensure that the correct package is downloaded for this user. |
 
 
 **Returns** `Task<VelopackAssetFeed>` — An array of [`VelopackAsset`](../Velopack/VelopackAsset.md) objects that are available for download
- and are applicable to this user.
+and are applicable to this user.
 
 ### DownloadReleaseEntry(logger, releaseEntry, localFile, progress, cancelToken) {#downloadreleaseentry-ivelopacklogger-velopackasset-string-action-int-cancellationtoken}
 
@@ -143,8 +143,8 @@ Download the specified [`VelopackAsset`](../Velopack/VelopackAsset.md) to the pr
 | --- | --- | --- |
 | `logger` | [`IVelopackLogger`](../Velopack.Logging/IVelopackLogger.md) | The logger to use for any diagnostic messages. |
 | `releaseEntry` | [`VelopackAsset`](../Velopack/VelopackAsset.md) | The release to download. |
-| `localFile` | `string` | The path on the local disk to store the file. If this file exists,<br/> it will be overwritten. |
-| `progress` | `Action<int>` | This delegate will be executed with values from 0-100 as the<br/> download is being processed. |
+| `localFile` | `string` | The path on the local disk to store the file. If this file exists,<br/>it will be overwritten. |
+| `progress` | `Action<int>` | This delegate will be executed with values from 0-100 as the<br/>download is being processed. |
 | `cancelToken` | `CancellationToken` | A token to use to cancel the request. |
 
 

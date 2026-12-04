@@ -57,7 +57,7 @@ Runs Update.exe in the current working directory to apply updates, optionally re
 | --- | --- | --- |
 | `locator` | [`IVelopackLocator`](../Velopack.Locators/IVelopackLocator.md) | The locator to use to find the path to Update.exe and the packages directory. |
 | `toApply` | [`VelopackAsset`](./VelopackAsset.md) | The update package you wish to apply, can be left null. |
-| `silent` | `bool` | If true, no dialogs will be shown during the update process. This could result <br/> in an update failing to install, such as when we need to ask the user for permission to install <br/> a new framework dependency. |
+| `silent` | `bool` | If true, no dialogs will be shown during the update process. This could result <br/>in an update failing to install, such as when we need to ask the user for permission to install <br/>a new framework dependency. |
 | `waitPid` | `uint` | Optionally wait for the specified process to exit before continuing. |
 | `restart` | `bool` | If true, restarts the application after updates are applied (or if they failed) |
 | `restartArgs` | `string[]` | The arguments to pass to the application when it is restarted. |

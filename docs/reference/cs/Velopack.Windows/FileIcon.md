@@ -50,7 +50,7 @@ for the specified file.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `fileName` | `string` | The filename to get the icon, <br/> display name and type name for |
+| `fileName` | `string` | The filename to get the icon, <br/>display name and type name for |
 
 
 ### FileIcon(fileName, flags) {#fileicon-string-shgetfileinfoconstants}
@@ -67,8 +67,8 @@ flags.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `fileName` | `string` | The filename to get information<br/> for |
-| `flags` | [`FileIcon.SHGetFileInfoConstants`](./FileIcon.SHGetFileInfoConstants.md) | The flags to use when extracting the<br/> icon and other shell information. |
+| `fileName` | `string` | The filename to get information<br/>for |
+| `flags` | [`FileIcon.SHGetFileInfoConstants`](./FileIcon.SHGetFileInfoConstants.md) | The flags to use when extracting the<br/>icon and other shell information. |
 
 
 ## Properties
