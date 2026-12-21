@@ -156,6 +156,23 @@ you are probably missing a development certificate on your machine which can be 
        "your-local-profile-name-here"
    ```
 
+#### Using an App Store Connect API key {#notarytool-api-key}
+Instead of an Apple ID and app-specific password, a NotaryTool profile can use an App Store Connect API key. This is a good choice for teams and CI, because your releases do not depend on one person's Apple ID.
+
+1. Go to [Users and Access > Integrations > App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api) and open the "Team Keys" tab. You need to be an Account Holder or Admin to create a team key.
+0. Generate a new key with `Developer` access. Use a team key rather than an individual key, because Apple's documentation says that [individual keys can't be used with `notarytool`](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api).
+0. Download the `.p8` private key and store it somewhere safe, as you can only download it once. Also note the Key ID, and the Issuer ID shown above the list of keys.
+0. Store the API key to a new NotaryTool profile:
+   ```sh
+   xcrun notarytool store-credentials \
+       --key "path/to/AuthKey_XXXXXXXXXX.p8" \
+       --key-id "your-key-id" \
+       --issuer "your-issuer-id" \
+       "your-local-profile-name-here"
+   ```
+
+The profile is used in exactly the same way as one created with an Apple ID, so there is nothing else to change in your `pack` command.
+
 ### Putting it all together
 Now that you have your NotaryTool profile and code signing certificates installed, you can add the following parameters to your `pack` command:
 
@@ -282,6 +299,20 @@ It is also possible to store your certificates and notary credentials as Action 
            if: ${{ always() }}
            run: security delete-keychain $RUNNER_TEMP/app-signing.keychain-db
    ```
+
+#### Notarizing with an API key in CI
+To use an [App Store Connect API key](#notarytool-api-key) instead of an Apple ID, replace the `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM` secrets with these, and map them in the `env` of the install step:
+   - `APPLE_API_KEY_BASE64` (b64 of your `.p8` file)
+   - `APPLE_API_KEY_ID` (your Key ID)
+   - `APPLE_API_ISSUER_ID` (your Issuer ID)
+
+Then replace the `# create notarytool profile` command in that step with:
+```sh
+API_KEY_PATH=$RUNNER_TEMP/notary_api_key.p8
+echo -n "$APPLE_API_KEY_BASE64" | base64 --decode -o $API_KEY_PATH
+xcrun notarytool store-credentials --key $API_KEY_PATH --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER_ID" --keychain $KEYCHAIN_PATH velopack-profile
+rm $API_KEY_PATH
+```
 
 </TabItem>
 
